@@ -1,7 +1,17 @@
 # EUTrust Desk — Open Agentic Web EU Compliance & Cryptographic Attestation Node
 
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![Open Agentic Web](https://img.shields.io/badge/Open_Agentic_Web-MVP_Profile_0.3-16a34a.svg)](agent-manifest.json)
+[![Tests](https://img.shields.io/badge/Tests-16%2F16_Unit_%2B_Crypto_%2B_Canary_PASS-22c55e.svg)](#2-run-official-validation--full-test-suite)
+[![Partner Probe](https://img.shields.io/badge/check__partner.mjs-LIVE_HTTPS_OK-0ea5e9.svg)](https://liebreichsoftware.com/agentic/agent-manifest.json)
+
 > **Open Agentic Web Challenge Submission** (MVP Profile 0.3 · Apache-2.0 · Zero Server-Side Agent Runtime)
 > Built by [Liebreich Software](https://liebreichsoftware.com/)
+>
+> **Live Open Agentic Website:** https://liebreichsoftware.com/agentic/
+> **Public Manifest & Network JSON:** [`agent-manifest.json`](https://liebreichsoftware.com/agentic/agent-manifest.json) · [`eutrust_desk.network.json`](https://liebreichsoftware.com/agentic/eutrust_desk.network.json) · [`agent-card.json`](https://liebreichsoftware.com/agentic/.well-known/agent-card.json)
+> **Callable Peer Network URL:** `https://liebreichsoftware.com/agentic/eutrust_desk`
+> **Demo Video (`01:45`, `< 2:00` limit, Human-Narrated / 0% AI TTS):** `[INSERT PUBLIC YOUTUBE URL — 1080p Visual Master Ready]`
 
 **EUTrust Desk** is an open-source **Open Agentic Website** that executes a **4-agent Neuro SAN network directly inside the visitor's browser** to verify any public vendor domain's real-world EU regulatory & technical trust posture — combining live browser-native web protocols, live **Ed25519-signed EU Compliance MCP engines**, browser-local **`sly_data` zero-leak policy gates**, hash-chained **Web Crypto ECDSA P-256 Compliance Passports**, and two-way cross-origin agent interoperability.
 
@@ -23,6 +33,19 @@ EUTrust Desk answers all of this **100% in the visitor's browser** — with a **
 
 ## Architecture: 4-Agent Neuro SAN Network (`eutrust_desk`)
 
+```text
+  Visitor Browser (Zero Server-Side Agent Runtime · Strict CSP + Trusted Types)
+  ├── Zero-Key Instant Workbench (DoH + RDAP + OAW Probe + Live MCP + Ed25519)
+  ├── Private sly_data Policy Vault (RAM-Only · 0 Bytes Leaked — Canary Tested)
+  ├── Hash-Chained ES256 Compliance Passport Ledger (effect: "irreversible")
+  └── Official Open Agentic Web Runtime (BYOK: Mozilla Otari / OpenRouter / OpenAI)
+        └── eutrust_coordinator (Front Agent · CRUSE UI · Custom <dialog> Guard)
+              ├── dns_rdap_inspector     ──▶ Cloudflare/Google DoH · ICANN RDAP · OAW MVP 0.3
+              ├── eu_compliance_auditor  ──▶ Liebreich CORS MCP + Offline Ed25519 JWKS Verify
+              └── agentic_peer_verifier  ──▶ Pinned & TrustDesk (Explicit Consent Cards)
+  Cross-Origin Action Bridge (callerOrigins: ["*"]) ──▶ 4 Public Read-Only Verification Actions
+```
+
 | Agent | Role | Tools & External Reach |
 | --- | --- | --- |
 | **`eutrust_coordinator`** (Front Agent) | Orchestrates visitor requests, renders CRUSE UI (tables, info cards, charts, forms), stages dossiers (`website_stage_vendor_dossier`), and gates irreversible passport sealing (`website_issue_compliance_passport`) behind a custom `<dialog>` confirmation. | Local specialists (`dns_rdap_inspector`, `eu_compliance_auditor`, `agentic_peer_verifier`) + `website_*` actions + `render_cruse` |
@@ -40,6 +63,22 @@ EUTrust Desk answers all of this **100% in the visitor's browser** — with a **
    - Internal procurement data (deal value in EUR, internal vendor code, internal DPO email, criticality tier) stays strictly in tab memory and is never included in `get_desk_state`, tool results, dialogs, passports, or outbound HTTP/peer requests (`0 bytes leaked`, enforced by automated canary tests).
 3. **Hash-Chained Web Crypto ECDSA P-256 Compliance Passports:**
    - Sealing a passport is marked `effect: "irreversible"` with an `expectedVersion` staleness guard and custom confirmation `<dialog>` (`Seal compliance passport` / `Keep editing draft`). Each sealed passport chains onto the previous passport's SHA-256 hash and exports as signed JSON or audit-ready Markdown.
+
+---
+
+## Visual Tour (Verified Live Chromium Screenshots)
+
+| Hero & Architecture Overview | Live 360° Audit + Ed25519 `VALID` |
+|---|---|
+| ![Hero Overview](screenshots/00_hero_overview.png) | ![Live Audit Verified](screenshots/01_desktop_live_audit_verified.png) |
+
+| Offline 1-Bit Ed25519 Tamper Rejection | Zero-Leak `sly_data` Vault & ES256 Passport |
+|---|---|
+| ![Ed25519 Tamper Detected](screenshots/02_ed25519_tamper_detected.png) | ![sly_data and Passport](screenshots/03_slydata_and_sealed_passport.png) |
+
+| 4-Agent CRUSE UI & Peer Consent Card | Irreversible Passport `<dialog>` Guard |
+|---|---|
+| ![Agent Chat and Consent Card](screenshots/04_agent_chat_cruse_and_consent_card.png) | ![Irreversible Confirmation Dialog](screenshots/05_irreversible_confirmation_dialog.png) |
 
 ---
 

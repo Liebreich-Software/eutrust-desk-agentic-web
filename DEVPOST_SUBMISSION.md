@@ -15,13 +15,14 @@
 ### Tagline (<= 140 chars)
 4-agent browser compliance desk: live EU NIS2/GDPR/BFSG, DoH/RDAP, WebCrypto Ed25519 verification, sly_data vault & open peer bridge.
 
-### Public Links (Update after final 2-step deploy)
+### Public Links (All Live & Verified HTTPS 200)
 - **Live Open Agentic Website:** `https://liebreichsoftware.com/agentic/`
 - **Public Agent Manifest:** `https://liebreichsoftware.com/agentic/agent-manifest.json`
 - **Public Network JSON:** `https://liebreichsoftware.com/agentic/eutrust_desk.network.json`
+- **A2A Agent Card:** `https://liebreichsoftware.com/agentic/.well-known/agent-card.json`
 - **Callable Network URL (for peer agents):** `https://liebreichsoftware.com/agentic/eutrust_desk`
-- **Open-Source GitHub Repository:** `https://github.com/Liebreich-Software/eutrust-desk-agentic-web` *(create & push before submitting)*
-- **Demo Video (YouTube, Public, < 2:00, HUMAN-NARRATED):** `[INSERT PUBLIC YOUTUBE URL — MUST USE REAL HUMAN VOICE, NO AI TTS!]`
+- **Open-Source GitHub Repository (Apache-2.0):** `https://github.com/Liebreich-Software/eutrust-desk-agentic-web`
+- **Demo Video (YouTube, Public, `< 2:00`, HUMAN-NARRATED / 0% AI TTS):** `[INSERT PUBLIC YOUTUBE URL — 01:45 Silent Visual Master Ready]`
 
 ---
 
@@ -105,9 +106,9 @@ Once deployed on `https://liebreichsoftware.com/agentic/`, submit a pull request
 ---
 
 ## 6. Pre-Submission Checklist
-- [ ] Copy static folder to `/var/www/liebreich-web/agentic/` and enable `deploy/nginx-agentic-snippet.conf`
-- [ ] Run `node skills/agentify-website/scripts/check_partner.mjs https://liebreichsoftware.com/agentic/eutrust_desk` (confirm 0 errors, 0 warnings over HTTPS!)
-- [ ] Push folder to public GitHub repository (`Apache-2.0` license verified)
-- [ ] Open PR on `cognizant-ai-labs/agentic-web` adding EUTrust Desk to `docs/agentic_websites.md`
-- [ ] Record `<2:00` **human-narrated** YouTube video (no AI TTS!) and attach screenshots from `screenshots/`
+- [x] Copy static folder to `/var/www/liebreich-web/agentic/` and enable `deploy/nginx-agentic-snippet.conf` (incl. `application/javascript mjs;` MIME type — live HTTP 200 verified in Chromium with 0 page errors)
+- [x] Run `node skills/agentify-website/scripts/check_partner.mjs https://liebreichsoftware.com/agentic/eutrust_desk` (`OK: can be called from other sites`, all 7 endpoints HTTP 200 over HTTPS!)
+- [x] Push folder to public GitHub repository (`https://github.com/Liebreich-Software/eutrust-desk-agentic-web`, `Apache-2.0` license verified)
+- [ ] Optional Community Visibility: Submit prepared PR on `cognizant-ai-labs/agentic-web` adding EUTrust Desk to `docs/agentic_websites.md` (see `deploy/oaw_directory_pr/`)
+- [ ] Record `<2:00` **human-narrated** voiceover over `eutrust_desk_visual_master_1080p.mp4` (`01:45`, 0% AI TTS!), upload public YouTube video, and attach screenshots from `screenshots/`
 - [ ] Submit on `https://cognizant-agenticweb.devpost.com/` before **January 11, 2027 (16:00 UTC)**
