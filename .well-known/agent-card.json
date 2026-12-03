@@ -1,0 +1,45 @@
+{
+  "name": "EUTrust Desk — Open Agentic Web EU Compliance & Verification Node",
+  "description": "Browser-executed 4-agent Open Agentic Web MVP Profile 0.3 application for live EU regulatory compliance (NIS2/DORA, GDPR/DSGVO & § 25 TDDDG, WCAG 2.2 AA / EAA / BFSG § 14, § 5 DDG Impressum, EU VIES VAT & GLEIF LEI, CISA KEV/EPSS CVE), live DNS-over-HTTPS / ICANN RDAP / OAW manifest telemetry, and client-side Web Crypto Ed25519 signature verification.",
+  "url": "https://liebreichsoftware.com/agentic/",
+  "agentManifestUrl": "https://liebreichsoftware.com/agentic/agent-manifest.json",
+  "networkUrl": "https://liebreichsoftware.com/agentic/eutrust_desk",
+  "mcpUrl": "https://liebreichsoftware.com/api/v1/mcp",
+  "jwksUrl": "https://liebreichsoftware.com/.well-known/jwks.json",
+  "version": "1.0.0",
+  "provider": {
+    "organization": "Liebreich Software",
+    "url": "https://liebreichsoftware.com/"
+  },
+  "capabilities": {
+    "streaming": true,
+    "pushNotifications": false,
+    "stateTransitionHistory": false,
+    "openAgenticWebProfile": "0.3",
+    "browserRuntime": true,
+    "byokInference": true,
+    "crossOriginActionBridge": true
+  },
+  "defaultInputModes": ["text/plain", "application/json"],
+  "defaultOutputModes": ["text/plain", "application/json"],
+  "skills": [
+    {
+      "id": "audit_domain_trust",
+      "name": "Live DNS-over-HTTPS, ICANN RDAP & Open Agentic Web MVP 0.3 Audit",
+      "description": "Inspect SPF, DMARC, CAA, DNSSEC, MTA-STS, RDAP domain age/registrar, and Open Agentic Web manifest SHA-256 integrity directly in the browser.",
+      "tags": ["dnssec", "dmarc", "spf", "rdap", "open-agentic-web"]
+    },
+    {
+      "id": "run_eu_compliance_pillar",
+      "name": "Live Ed25519-Attested EU Compliance Audit (NIS2, GDPR, BFSG, VAT/LEI, CVE)",
+      "description": "Execute live EU regulatory compliance checks via Liebreich Streamable HTTP MCP and verify Ed25519 signatures client-side against /.well-known/jwks.json.",
+      "tags": ["nis2", "dora", "gdpr", "dsgvo", "bfsg", "wcag", "ed25519"]
+    },
+    {
+      "id": "verify_ed25519_proof",
+      "name": "Client-Side Web Crypto Ed25519 Attestation Verification",
+      "description": "Verify any Liebreich liebreich-attestation-v1 JSON report offline in the browser and detect 1-bit tampering.",
+      "tags": ["ed25519", "jwks", "web-crypto", "attestation"]
+    }
+  ]
+}

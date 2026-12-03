@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "eutrust_desk",
+      "front_man": "eutrust_coordinator",
+      "aliases": [
+        "eutrust_desk",
+        "eutrust_coordinator"
+      ],
+      "url": "eutrust_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

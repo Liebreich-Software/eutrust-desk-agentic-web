@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EUTrust Desk — Open Agentic Web EU Compliance &amp; Ed25519 Verification</title>
+  <meta name="description" content="Open Agentic Web MVP Profile 0.3 multi-agent desk for live EU compliance (NIS2, DORA, GDPR/DSGVO, WCAG/BFSG, DNSSEC/DMARC, RDAP) with client-side Web Crypto Ed25519 verification and local-only sly_data policy gates.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./js/app.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-lockup">
+        <svg class="brand-icon" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true">
+          <path d="M32 4L56 14v18c0 14.5-10.2 24.7-24 28C18.2 56.7 8 46.5 8 32V14L32 4z" fill="#1d4ed8"/>
+          <path d="M22 33l7 7 14-16" fill="none" stroke="#34d399" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <span class="brand-title">EUTrust Desk</span>
+          <span class="brand-sub">Open Agentic Web Compliance &amp; Attestation Node</span>
+        </div>
+      </div>
+      <nav class="top-nav" aria-label="Primary sections">
+        <a href="#workbench">Live Audit</a>
+        <a href="#attestation">Ed25519 Verify</a>
+        <a href="#privacy-vault">sly_data Vault</a>
+        <a href="#passports">Passports</a>
+        <a href="#assistant">4-Agent Chat</a>
+        <a href="#community">Open Spec</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-copy">
+        <div class="badge-row" aria-label="Standards compliance">
+          <span class="badge badge-primary">Open Agentic Web MVP 0.3</span>
+          <span class="badge badge-ok">WebCrypto Ed25519 + ES256</span>
+          <span class="badge badge-neutral">Zero-Key Workbench + BYOK / Otari</span>
+          <span class="badge badge-neutral">Public Bridge: callerOrigins "*"</span>
+        </div>
+        <h1 id="hero-heading">Verify any vendor's live EU compliance &amp; cryptographic trust directly in your browser.</h1>
+        <p class="hero-lead">
+          Before an AI agent or EU procurement team sends visitor data to a vendor domain, <strong>EUTrust Desk</strong> runs live open-protocol telemetry (Cloudflare/Google DNS-over-HTTPS, ICANN RDAP, Open Agentic Web manifest integrity) plus live <strong>Ed25519-signed EU regulatory audits</strong> (NIS2/DORA KYB, GDPR/DSGVO &amp; § 25 TDDDG, WCAG 2.2 AA / EAA / BFSG § 14, § 5 DDG Impressum, EU VIES VAT &amp; GLEIF LEI, CISA KEV/EPSS CVE) — keeping your confidential deal policy strictly inside browser-local <code>sly_data</code>.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#workbench">Run Live Zero-Key Audit</a>
+          <a class="btn btn-secondary" href="#assistant">Open 4-Agent Assistant</a>
+        </div>
+      </div>
+      <aside class="hero-metrics" aria-label="Architecture highlights">
+        <dl class="metric-grid">
+          <div class="metric-card">
+            <dt>Multi-Agent Graph</dt>
+            <dd>4 Neuro SAN Agents</dd>
+          </div>
+          <div class="metric-card">
+            <dt>Crypto Proof</dt>
+            <dd>Ed25519 JWKS + 1-Bit Tamper Test</dd>
+          </div>
+          <div class="metric-card">
+            <dt>sly_data Egress</dt>
+            <dd id="hero-sly-bytes">0 Bytes Leaked</dd>
+          </div>
+          <div class="metric-card">
+            <dt>Peer Interop</dt>
+            <dd>Pinned + TrustDesk + Bridge *</dd>
+          </div>
+        </dl>
+        <p id="desk-scope-note" class="scope-note">
+          Live protocols run directly from your browser tab. Not supported here: legal representation, penetration testing, private-network scanning, or automated contract signing.
+        </p>
+      </aside>
+    </section>
+
+    <!-- SECTION 1: ZERO-KEY LIVE WORKBENCH -->
+    <section id="workbench" class="panel" aria-labelledby="workbench-heading">
+      <div class="panel-head">
+        <div>
+          <h2 id="workbench-heading">1. Live EU Trust &amp; Protocol Workbench (No AI Key Needed)</h2>
+          <p class="panel-sub">Execute live DNS-over-HTTPS, ICANN RDAP, Open Agentic Web MVP 0.3 manifest checks, and Liebreich Live EU Compliance MCP pillars directly from your browser.</p>
+        </div>
+        <span id="workbench-mode-pill" class="pill pill-info">Ready · Zero-Key Live Mode</span>
+      </div>
+
+      <form id="audit-form" class="audit-form" novalidate>
+        <div class="form-row">
+          <div class="field-group field-grow">
+            <label for="audit-target">Vendor Domain, URL, EU VAT / LEI, or CVE ID</label>
+            <input id="audit-target" name="target" type="text" value="liebreichsoftware.com" maxlength="253" placeholder="e.g. liebreichsoftware.com, example.com, DE143593636, CVE-2021-44228" autocomplete="off" required>
+          </div>
+          <div class="field-group">
+            <label for="audit-pillar">Audit Scope</label>
+            <select id="audit-pillar" name="pillar">
+              <option value="full">Full 360° (DoH + RDAP + OAW + GDPR + BFSG + NIS2)</option>
+              <option value="open_only">Open Protocols Only (DoH + RDAP + OAW Probe)</option>
+              <option value="nis2">NIS2 &amp; EU DORA Supplier KYB (Ed25519)</option>
+              <option value="dsgvo">GDPR / DSGVO &amp; § 25 TDDDG Trackers (Ed25519)</option>
+              <option value="bfsg">WCAG 2.2 AA / EAA / BFSG § 14 (Ed25519)</option>
+              <option value="domain">Domain Security, TLS &amp; Tech Stack</option>
+              <option value="impressum">DACH Legal Notice (§ 5 DDG Impressum)</option>
+              <option value="vat_lei">EU VIES VAT &amp; GLEIF LEI Registry</option>
+              <option value="cve">CISA KEV / FIRST EPSS CVE Triage</option>
+            </select>
+          </div>
+          <div class="field-group field-submit">
+            <button id="audit-submit-btn" type="submit" class="btn btn-primary">Run Live Audit</button>
+          </div>
+        </div>
+
+        <div class="preset-bar" aria-label="Quick live test targets">
+          <span class="preset-label">Quick live targets:</span>
+          <button type="button" class="chip" id="preset-liebreich">liebreichsoftware.com (360°)</button>
+          <button type="button" class="chip" id="preset-example">example.com (DoH + RDAP)</button>
+          <button type="button" class="chip" id="preset-pinned">kaushik-srinivasan.github.io/pinned (OAW)</button>
+          <button type="button" class="chip" id="preset-trustdesk">ghea12.github.io/trustdesk (OAW)</button>
+          <button type="button" class="chip" id="preset-cve">CVE-2021-44228 (KEV/EPSS)</button>
+          <button type="button" class="chip" id="preset-lei">529900G3SW56SHYNPR95 (GLEIF LEI)</button>
+        </div>
+        <p id="audit-error" class="inline-error" role="alert" hidden></p>
+        <p id="audit-status" class="status-line" role="status" aria-live="polite">Choose a preset or enter any public domain and click Run Live Audit.</p>
+      </form>
+
+      <div id="audit-summary-strip" class="summary-strip" hidden>
+        <div class="score-tile">
+          <span class="tile-label">Composite Trust Score</span>
+          <strong id="res-score" class="tile-value">—</strong>
+          <span id="res-grade" class="pill pill-neutral">—</span>
+        </div>
+        <div class="score-tile">
+          <span class="tile-label">Local Policy Gate (sly_data)</span>
+          <strong id="res-verdict" class="tile-value">—</strong>
+          <span id="res-verdict-sub" class="tile-meta">Evaluated locally in tab</span>
+        </div>
+        <div class="score-tile">
+          <span class="tile-label">Ed25519 JWKS Attestation</span>
+          <strong id="res-ed25519" class="tile-value">—</strong>
+          <span id="res-ed25519-sub" class="tile-meta">Verified via Web Crypto</span>
+        </div>
+        <div class="score-tile">
+          <span class="tile-label">Open Agentic Web MVP 0.3</span>
+          <strong id="res-oaw" class="tile-value">—</strong>
+          <span id="res-oaw-sub" class="tile-meta">Manifest &amp; SHA-256 probe</span>
+        </div>
+      </div>
+
+      <div id="audit-results-wrap" class="results-wrap" hidden>
+        <div class="table-scroll" role="region" aria-labelledby="evidence-table-caption" tabindex="0">
+          <table class="data-table">
+            <caption id="evidence-table-caption">Live Primary-Source Compliance &amp; Protocol Evidence</caption>
+            <thead>
+              <tr>
+                <th scope="col">Check / Pillar</th>
+                <th scope="col">Status / Score</th>
+                <th scope="col">Primary Source</th>
+                <th scope="col">Verified Finding</th>
+              </tr>
+            </thead>
+            <tbody id="evidence-tbody"></tbody>
+          </table>
+        </div>
+        <div class="workbench-actions">
+          <button type="button" id="stage-from-audit-btn" class="btn btn-primary">Stage into Compliance Dossier</button>
+          <span id="stage-feedback" class="status-line" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE ED25519 CRYPTO VERIFIER & 1-BIT TAMPER SIMULATOR -->
+    <section id="attestation" class="panel" aria-labelledby="attestation-heading">
+      <div class="panel-head">
+        <div>
+          <h2 id="attestation-heading">2. Client-Side Web Crypto Ed25519 Attestation Verifier</h2>
+          <p class="panel-sub">Mathematically verifies Liebreich <code>liebreich-attestation-v1</code> signed JSON reports offline in your browser against <a id="link-jwks" href="https://liebreichsoftware.com/.well-known/jwks.json" target="_blank" rel="noopener">/.well-known/jwks.json</a>. Flip 1 byte to watch fail-closed tamper detection trigger live.</p>
+        </div>
+        <span id="crypto-verdict-pill" class="pill pill-neutral">Awaiting Signed Report</span>
+      </div>
+
+      <div class="crypto-controls">
+        <button type="button" id="verify-crypto-btn" class="btn btn-primary">Verify Ed25519 Signature in Browser</button>
+        <button type="button" id="tamper-crypto-btn" class="btn btn-danger" disabled>Simulate 1-Bit Tampering</button>
+        <button type="button" id="restore-crypto-btn" class="btn btn-secondary" disabled>Restore Authentic Signed Report</button>
+      </div>
+
+      <dl id="crypto-details" class="kv-grid">
+        <div><dt>Verification Status</dt><dd id="crypto-status">Run an Ed25519-signed pillar (GDPR, BFSG, or NIS2) or paste a signed JSON report below.</dd></div>
+        <div><dt>Signing Key ID (kid)</dt><dd id="crypto-kid" class="mono">—</dd></div>
+        <div><dt>Signed payloadSha256</dt><dd id="crypto-expected-sha" class="mono">—</dd></div>
+        <div><dt>Browser Recomputed SHA-256</dt><dd id="crypto-computed-sha" class="mono">—</dd></div>
+      </dl>
+
+      <details class="code-disclosure">
+        <summary>Inspect or paste signed JSON report payload</summary>
+        <label for="crypto-json-input" class="sr-only">Signed JSON report</label>
+        <textarea id="crypto-json-input" class="mono-textarea" rows="8" placeholder='Paste any Liebreich Ed25519-signed JSON report (with "proof": {"alg":"Ed25519", ...}) and click Verify.'></textarea>
+      </details>
+    </section>
+
+    <!-- SECTION 3: LOCAL-ONLY SLY_DATA POLICY VAULT & ZERO-LEAK EGRESS MONITOR -->
+    <section id="privacy-vault" class="panel" aria-labelledby="vault-heading">
+      <div class="panel-head">
+        <div>
+          <h2 id="vault-heading">3. Browser-Local <code>sly_data</code> Policy Vault &amp; Egress Privacy Monitor</h2>
+          <p class="panel-sub">Your internal contract value, DPO email, and risk thresholds stay strictly inside this browser tab. They are <strong>deny-by-default</strong> across agent-site boundaries and are never sent to external APIs, peer agents, or LLM prompts.</p>
+        </div>
+        <span class="pill pill-ok">Deny-by-Default Boundary Active</span>
+      </div>
+
+      <div class="two-col">
+        <form id="policy-form" class="card-sub" novalidate>
+          <h3>Local Procurement Thresholds (Tab Memory Only)</h3>
+          <div class="field-group">
+            <label for="policy-tier">EU Regulatory Criticality Tier</label>
+            <select id="policy-tier">
+              <option value="STANDARD">Standard B2B Vendor</option>
+              <option value="IMPORTANT_NIS2" selected>Important Entity Supplier (NIS2 Art. 21)</option>
+              <option value="CRITICAL_DORA">Critical ICT Third-Party Provider (EU DORA Art. 28)</option>
+            </select>
+          </div>
+          <div class="form-row-compact">
+            <div class="field-group">
+              <label for="policy-min-score">Minimum Trust Score (0–100)</label>
+              <input id="policy-min-score" type="number" min="0" max="100" value="75">
+            </div>
+            <div class="field-group">
+              <label for="policy-deal-eur">Confidential Deal Value (EUR, sly_data)</label>
+              <input id="policy-deal-eur" type="number" min="0" max="100000000" value="48000">
+            </div>
+          </div>
+          <div class="form-row-compact">
+            <div class="field-group">
+              <label for="policy-deal-code">Internal Vendor Code (sly_data)</label>
+              <input id="policy-deal-code" type="text" maxlength="60" value="VND-EU-2026-PRIVATE" autocomplete="off">
+            </div>
+            <div class="field-group">
+              <label for="policy-dpo-email">Internal DPO Email (sly_data)</label>
+              <input id="policy-dpo-email" type="email" maxlength="100" value="dpo-internal@example.invalid" autocomplete="off">
+            </div>
+          </div>
+          <div class="check-row">
+            <label class="check-label"><input id="policy-req-dmarc" type="checkbox" checked> Require enforced DMARC (quarantine or reject)</label>
+            <label class="check-label"><input id="policy-req-ed25519" type="checkbox"> Require verified Ed25519 attestation</label>
+          </div>
+          <button type="submit" id="policy-save-btn" class="btn btn-secondary">Apply Local Policy Gate</button>
+          <p id="policy-status" class="status-line" role="status" aria-live="polite">Local policy thresholds active in browser RAM only.</p>
+        </form>
+
+        <div class="card-sub">
+          <h3>Live Egress Privacy Monitor</h3>
+          <p class="panel-sub">Every network origin contacted during this session is logged here with cryptographic proof that zero bytes of local <code>sly_data</code> were transmitted.</p>
+          <div class="egress-summary">
+            <span>Total external calls: <strong id="egress-count">0</strong></span>
+            <span>Private <code>sly_data</code> bytes sent: <strong id="egress-sly-bytes" class="text-ok">0 B</strong></span>
+          </div>
+          <ul id="egress-list" class="egress-list">
+            <li class="egress-empty">No external origins contacted yet.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: STAGED DOSSIER & SEALED COMPLIANCE PASSPORT LEDGER -->
+    <section id="passports" class="panel" aria-labelledby="passports-heading">
+      <div class="panel-head">
+        <div>
+          <h2 id="passports-heading">4. Staged Compliance Dossier &amp; Hash-Chained Passport Ledger</h2>
+          <p class="panel-sub">Sealing a passport is an <strong>irreversible</strong> action: it binds verified live evidence to a Web Crypto ECDSA P-256 signature and SHA-256 hash chain. Both this form and the AI assistant use the exact same validation rules and version guard.</p>
+        </div>
+        <span id="dossier-version-pill" class="pill pill-neutral">Dossier v0</span>
+      </div>
+
+      <div class="two-col">
+        <form id="passport-form" class="card-sub" novalidate>
+          <h3>Seal EU Vendor Compliance Passport</h3>
+          <dl class="kv-compact">
+            <div><dt>Staged Domain</dt><dd id="staged-domain">None staged yet</dd></div>
+            <div><dt>Framework Scope</dt><dd id="staged-scope">—</dd></div>
+            <div><dt>Policy Verdict</dt><dd id="staged-verdict">—</dd></div>
+            <div><dt>Composite Score</dt><dd id="staged-score">—</dd></div>
+            <div><dt>Summary Notes</dt><dd id="staged-notes">—</dd></div>
+          </dl>
+          <div class="field-group">
+            <label for="reviewer-name">Reviewer Name (printed on passport)</label>
+            <input id="reviewer-name" type="text" maxlength="80" placeholder="e.g. Elena Weber, Compliance Officer" autocomplete="name">
+          </div>
+          <div class="field-group">
+            <label for="review-purpose">Audit Purpose / Ticket Reference</label>
+            <input id="review-purpose" type="text" maxlength="140" placeholder="e.g. Q1 2027 NIS2 Supplier Onboarding Review">
+          </div>
+          <p id="passport-error" class="inline-error" role="alert" hidden></p>
+          <button type="submit" id="seal-passport-btn" class="btn btn-primary">Seal Compliance Passport (ES256)</button>
+          <p id="passport-status" class="status-line" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="card-sub">
+          <h3>Sealed Passport Ledger (<span id="passport-count">0</span>)</h3>
+          <p class="panel-sub">Each passport chains onto the previous entry's SHA-256 hash and can be verified offline or exported as JSON/Markdown.</p>
+          <div id="passport-ledger" class="ledger-list">
+            <p class="egress-empty">No compliance passports sealed in this session yet.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: OFFICIAL OPEN AGENTIC WEB 4-AGENT ASSISTANT -->
+    <section id="assistant" class="panel assistant" aria-labelledby="assistant-heading">
+      <div class="panel-head">
+        <div>
+          <h2 id="assistant-heading">5. Ask EUTrust Desk — 4-Agent Open Agentic Web Network</h2>
+          <p class="panel-sub">Chat with four collaborating Neuro SAN agents running directly in your browser (Coordinator → DNS/RDAP Inspector, EU Compliance MCP Auditor, and Cross-Origin Peer Verifier for Pinned &amp; TrustDesk). Use Mozilla Otari, OpenRouter, or any CORS-enabled OpenAI-compatible provider.</p>
+        </div>
+        <span class="pill pill-primary">4 Agents · CRUSE UI · Consent Cards</span>
+      </div>
+
+      <div class="topology-bar" aria-label="Multi-agent network topology">
+        <div class="topo-node"><strong>eutrust_coordinator</strong><span>Front agent · CRUSE · Passport confirmation</span></div>
+        <div class="topo-node"><strong>dns_rdap_inspector</strong><span>Live DoH · ICANN RDAP · OAW manifest probe</span></div>
+        <div class="topo-node"><strong>eu_compliance_auditor</strong><span>Live Liebreich MCP · Ed25519 JWKS verifier</span></div>
+        <div class="topo-node"><strong>agentic_peer_verifier</strong><span>Cross-origin peers: Pinned &amp; TrustDesk (consent-gated)</span></div>
+      </div>
+
+      <p class="assistant-note">
+        Your messages and this page's public audit data go to the LLM provider you choose in <strong>⚙ AI model settings</strong> below. Private <code>sly_data</code> vault fields (deal value, vendor code, DPO email) never leave this browser tab. You confirm every irreversible passport seal and every third-party peer contact before anything runs.
+      </p>
+      <p id="assistant-status" role="status" aria-live="polite">Connecting the 4-agent runtime… If this message stays, the assistant could not load. You can still use the live zero-key workbench above.</p>
+
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: OPEN STANDARDS, PEER LINKS & COMMUNITY DROP-IN GUARD -->
+    <section id="community" class="panel" aria-labelledby="community-heading">
+      <h2 id="community-heading">6. Open Agentic Web Artifacts, Linked Peers &amp; Community Guard SDK</h2>
+      <div class="three-col">
+        <div class="card-sub">
+          <h3>Published MVP 0.3 Artifacts</h3>
+          <ul class="link-list">
+            <li><a id="link-manifest" href="./agent-manifest.json">agent-manifest.json</a> — Site index &amp; closed peer policy</li>
+            <li><a id="link-network" href="./eutrust_desk.network.json">eutrust_desk.network.json</a> — Resolved 4-agent Neuro SAN graph</li>
+            <li><a id="link-links" href="./links.json">links.json</a> — Default peer-network bindings</li>
+            <li><a id="link-bridge" href="./bridge/action-bridge.html">bridge/action-bridge.html</a> — Cross-origin read bridge (<code>*</code>)</li>
+            <li><a id="link-a2a" href="./.well-known/agent-card.json">.well-known/agent-card.json</a> — A2A Agent Card</li>
+          </ul>
+        </div>
+        <div class="card-sub">
+          <h3>Linked Open Agentic Web Peers &amp; Live Services</h3>
+          <ul class="link-list">
+            <li><a id="link-pinned" href="https://kaushik-srinivasan.github.io/pinned/" target="_blank" rel="noopener">Pinned</a> — Network lock files, vetting reports &amp; drift feed</li>
+            <li><a id="link-trustdesk" href="https://ghea12.github.io/trustdesk/" target="_blank" rel="noopener">TrustDesk</a> — Independent agentic site claim &amp; manifest checker</li>
+            <li><a id="link-liebreich-agents" href="https://liebreichsoftware.com/agents/" target="_blank" rel="noopener">Liebreich EU Compliance MCP</a> — Live CORS Streamable HTTP MCP</li>
+            <li><a id="link-liebreich-verify" href="https://liebreichsoftware.com/verify/" target="_blank" rel="noopener">Liebreich Offline Attestation Verifier</a> — Ed25519 JWKS</li>
+          </ul>
+        </div>
+        <div class="card-sub">
+          <h3>2-Line Community Drop-In Guard (Apache-2.0)</h3>
+          <p class="panel-sub">Any Open Agentic Website can screen a vendor domain before delegating EU user data:</p>
+          <pre class="code-block"><code>import { screenVendorForAgent } from "./sdk/eutrust-guard.mjs";
+const gate = await screenVendorForAgent("liebreichsoftware.com", {
+  minScore: 75, requireDmarcEnforced: true
+}, { includeNis2Mcp: true });
+// =&gt; { decision: "ALLOW", score: 88, ed25519Verified: true }</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>EUTrust Desk</strong> — Open-source (Apache-2.0) Open Agentic Web MVP Profile 0.3 application built by <a id="link-liebreich-home" href="https://liebreichsoftware.com/" target="_blank" rel="noopener">Liebreich Software</a>. Zero third-party scripts, zero server-side agent runtime.</p>
+      <p class="footer-meta">Powered by the official <a id="link-oaw-spec" href="https://github.com/cognizant-ai-labs/agentic-web" target="_blank" rel="noopener">Open Agentic Web</a> browser runtime, Cloudflare/Google DoH, ICANN RDAP, and Web Crypto API.</p>
+    </div>
+  </footer>
+</body>
+</html>

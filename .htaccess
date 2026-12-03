@@ -1,0 +1,9 @@
+<IfModule mod_headers.c>
+  <FilesMatch "^(agent-manifest\.json|eutrust_desk\.network\.json|links\.json|agent-mcp\.json|nsdeploy\.json|nsdeploy-agent\.json|agent-card\.json)$">
+    Header always set Access-Control-Allow-Origin "*"
+    Header always set Cross-Origin-Resource-Policy "cross-origin"
+  </FilesMatch>
+  <Files "sandbox-worker.js">
+    Header always set Content-Security-Policy "default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'"
+  </Files>
+</IfModule>

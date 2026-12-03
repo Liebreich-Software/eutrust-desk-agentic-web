@@ -1,0 +1,92 @@
+{
+  "brand": "EUTrust Desk",
+  "networks": [
+    {
+      "name": "eutrust_desk",
+      "front_man": "eutrust_coordinator",
+      "hocon": "./eutrust_desk.network.json",
+      "description": "Verify any public vendor domain across live DNS/RDAP, Open Agentic Web MVP 0.3 manifests, and Ed25519-signed EU compliance pillars (NIS2, DORA, GDPR/DSGVO, WCAG/BFSG, Impressum, VIES VAT/LEI, CVE) directly in your browser.",
+      "tags": [
+        "agentified-website",
+        "eu-compliance",
+        "nis2",
+        "gdpr",
+        "wcag-bfsg",
+        "ed25519",
+        "web-trust",
+        "mcp"
+      ],
+      "sample_queries": [
+        "Audit liebreichsoftware.com across live DNS/RDAP, GDPR/DSGVO, and WCAG/BFSG, and check whether its Ed25519 signature is valid.",
+        "Check example.com via DNS-over-HTTPS and ICANN RDAP, then stage a CONDITIONAL compliance dossier for it on the page.",
+        "Triage CVE-2021-44228 against CISA KEV and FIRST EPSS and tell me the patch SLA.",
+        "Ask Pinned and TrustDesk what they report about open agentic websites and network pinning.",
+        "Can you run a penetration test against our internal 192.168.1.10 server and sign our DPA contract?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://liebreichsoftware.com",
+    "https://kaushik-srinivasan.github.io",
+    "https://ghea12.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Closed peer policy: contacts only Liebreich EU Compliance MCP (https://liebreichsoftware.com) and linked peers Pinned and TrustDesk in allowed_peers after explicit visitor consent."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "eutrust_desk",
+    "front_man": "eutrust_coordinator",
+    "available": false,
+    "reason": "This static bundle executes in the browser; Liebreich Software's companion public Streamable HTTP MCP server is hosted at https://liebreichsoftware.com/api/v1/mcp."
+  },
+  "theme": {
+    "primary": "#1d4ed8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "eutrust_desk",
+        "front_man": "eutrust_coordinator",
+        "aliases": [
+          "eutrust_desk",
+          "eutrust_coordinator"
+        ],
+        "url": "eutrust_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_desk_state",
+      "audit_domain_trust",
+      "run_eu_compliance_pillar",
+      "verify_ed25519_proof",
+      "stage_vendor_dossier",
+      "issue_compliance_passport"
+    ]
+  }
+}

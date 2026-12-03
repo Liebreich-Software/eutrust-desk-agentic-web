@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "eutrust_desk",
+  "front_man": "eutrust_coordinator",
+  "available": false,
+  "reason": "This static bundle executes in the browser; Liebreich Software's companion public Streamable HTTP MCP server is hosted at https://liebreichsoftware.com/api/v1/mcp."
+}
