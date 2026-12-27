@@ -9,7 +9,7 @@
 > Built by [Liebreich Software](https://liebreichsoftware.com/)
 >
 > **Live Open Agentic Website:** https://liebreichsoftware.com/agentic/
-> **Public Manifest & Network JSON:** [`agent-manifest.json`](https://liebreichsoftware.com/agentic/agent-manifest.json) · [`eutrust_desk.network.json`](https://liebreichsoftware.com/agentic/eutrust_desk.network.json) · [`agent-card.json`](https://liebreichsoftware.com/agentic/.well-known/agent-card.json)
+> **Public Manifest & Network JSON:** [`agent-manifest.json`](https://liebreichsoftware.com/agentic/agent-manifest.json) · [`eutrust_desk.network.json`](https://liebreichsoftware.com/agentic/eutrust_desk.network.json) · [`agent-card.json`](https://liebreichsoftware.com/.well-known/agent-card.json)
 > **Callable Peer Network URL:** `https://liebreichsoftware.com/agentic/eutrust_desk`
 > **Demo Video (`01:45`, `< 2:00` limit, Human-Narrated / 0% AI TTS):** `[INSERT PUBLIC YOUTUBE URL — 1080p Visual Master Ready]`
 
