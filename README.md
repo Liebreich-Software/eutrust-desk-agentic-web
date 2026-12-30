@@ -10,7 +10,7 @@
 >
 > **Live Open Agentic Website:** https://liebreichsoftware.com/agentic/
 > **Public Manifest & Network JSON:** [`agent-manifest.json`](https://liebreichsoftware.com/agentic/agent-manifest.json) · [`eutrust_desk.network.json`](https://liebreichsoftware.com/agentic/eutrust_desk.network.json) · [`agent-card.json`](https://liebreichsoftware.com/.well-known/agent-card.json)
-> **Callable Peer Network URL:** `https://liebreichsoftware.com/agentic/eutrust_desk`
+> **Example Peer Network Path (self-hosted Neuro SAN):** `/eutrust_desk` (live manifest at [`https://liebreichsoftware.com/agentic/`](https://liebreichsoftware.com/agentic/))
 > **Demo Video (`01:45`, `< 2:00` limit, Human-Narrated / 0% AI TTS):** `[INSERT PUBLIC YOUTUBE URL — 1080p Visual Master Ready]`
 
 **EUTrust Desk** is an open-source **Open Agentic Website** that executes a **4-agent Neuro SAN network directly inside the visitor's browser** to verify any public vendor domain's real-world EU regulatory & technical trust posture — combining live browser-native web protocols, live **Ed25519-signed EU Compliance MCP engines**, browser-local **`sly_data` zero-leak policy gates**, hash-chained **Web Crypto ECDSA P-256 Compliance Passports**, and two-way cross-origin agent interoperability.
@@ -90,7 +90,7 @@ EUTrust Desk answers all of this **100% in the visitor's browser** — with a **
 - **Consent & Safety:** Before contacting either partner, the browser displays a consent card naming the partner's label, host, and the first 140 characters of the request. Selecting **Always allow** covers that host until the page reloads. Agents are instructed never to include personal names, emails, phone numbers, or private `sly_data` in partner requests; the visitor verifies the exact request text on the card. Each partner network runs in this browser on the visitor's own LLM key, using only the read actions that partner's bridge shares, and costs more tokens than the card's request-only estimate.
 
 ### Callable by Any Other Open Agentic Website (`callerOrigins: ["*"]`)
-- **Network URL (when deployed):** `https://liebreichsoftware.com/agentic/eutrust_desk` (local check: `http://127.0.0.1:8080/eutrust_desk`)
+- **Network URL (when self-hosted):** `https://<your-host>/eutrust_desk` (local check: `http://127.0.0.1:8080/eutrust_desk`; public static manifest: [`https://liebreichsoftware.com/agentic/`](https://liebreichsoftware.com/agentic/))
 - **Shared Bridge Actions (`bridge/bridge-actions.js`):** Exposes **4 strictly read-only** public actions to every Open Agentic Website (`callerOrigins: ["*"]`):
   1. `get_desk_state` — supported EU frameworks, public verification links, and UTC date
   2. `audit_domain_trust` — live browser DoH + RDAP + Open Agentic Web MVP 0.3 probe
